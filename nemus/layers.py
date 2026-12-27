@@ -176,6 +176,7 @@ class Recurrent(Layer):
         
         # Schedule next spike prediction
         if self.engine:
+            t_spike = self.model.predict_spike(idx, t_now)
             self.engine.update_prediction(self.name, idx, t_spike)
 
     def reset(self):
